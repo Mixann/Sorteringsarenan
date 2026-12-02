@@ -1,6 +1,6 @@
 import java.util.List;
 
-public class AbstractSorter <T extends Comparable<T>> implements Sorter <T> {
+public abstract class AbstractSorter <T extends Comparable<T>> implements Sorter <T> {
 
     private long comparisons;
 
