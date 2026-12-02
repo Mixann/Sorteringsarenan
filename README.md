@@ -1,4 +1,4 @@
 # Sorteringsarenan
 
-Power Rangers
+Power Rangers:
 Kevin, Rami, Norali och Alex
