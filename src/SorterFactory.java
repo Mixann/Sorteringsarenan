@@ -3,8 +3,8 @@ public class SorterFactory {
         return switch (name) {
             // case "bubble" -> new BubbleSorter<>();
             // case "merge" -> new MergeSorter<>();
+            case "selection" -> new SelectionSorter<>();
             case "insertion" -> new InsertionSorter<>();
-            // case "selection" -> new SelectionSorter<>();
 
             default -> throw new IllegalArgumentException("Okänd algoritm: " + name);
         };
