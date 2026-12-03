@@ -4,17 +4,33 @@ import java.util.Random;
 
 public class Arena {                                                // Arena, som kör tävlingen
 
-    public static void main(String[] args) {                        // här startar programmet
-        List<Integer> list = randomList(10);                   // skapar en lista med 10 slumptal
-        System.out.println(list);                                   // visar listan för att testa
-    }
+    public static void main() {                                     // här startar programmet
+        String[] names = {"insertion", "selection", "merge"};
 
-    private static List<Integer> randomList(int size) {             // skapar en lista med "size" slumptal
-        Random random = new Random();                               // en slumpgenerator
-        List<Integer> list = new ArrayList<>();                     // en tom lista med heltal
-        for (int i = 0; i < size; i++) {                            // körs "size" gånger
-            list.add(random.nextInt(100000));                // lägger till ett slumptal mellan 0 och 99 999
+        List<Integer> original = randomList(1000);                 // skapar en lista med 10 slumptal
+
+        for (String name : names) {                                // visar listan för att testa
+            List<Integer> copy = new ArrayList<>(original);
+            Sorter<Integer> sorter = SorterFactory.create(name);
+            sorter.reset();
+
+            long start = System.nanoTime();
+            sorter.sort(copy);
+            long end = System.nanoTime();
+
+            double ms = (end - start) / 1_000_000.0;
+
+            System.out.println(sorter.getName() + ": "
+                    + ms + " ms, "
+                    + sorter.getComparisons() + " jämförelser");
         }
-        return list;                                                // den färdiga listan
     }
-}
+    private static List<Integer> randomList(int size) {
+        Random random = new Random();
+        List<Integer> list = new ArrayList<>();
+        for (int i = 0; i < size; i++) {
+            list.add(random.nextInt(100_000));
+        }
+        return list;
+    }
+    }
