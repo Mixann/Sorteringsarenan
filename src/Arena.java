@@ -5,7 +5,7 @@ import java.util.Random;
 public class Arena {
 
     public static void main(String[] args) {
-        String[] names = {"insertion", "selection", "merge"};            // algoritmerna som tävlar
+        String[] names = {"bubble", "insertion", "selection", "merge"};            // algoritmerna som tävlar
         int[] sizes = {1000, 5000, 10000};                               // storlekarna på listorna
 
         System.out.println("=== SORTERINGSARENAN ===");
